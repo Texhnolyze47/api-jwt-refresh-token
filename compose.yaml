@@ -1,0 +1,16 @@
+services:
+  spring-jwt-db:
+    image: docker.io/library/postgres:18
+    container_name: spring-jwt-db
+    environment:
+      POSTGRES_DB: auth_jwt_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - spring_jwt_data:/var/lib/postgresql
+      - ./docker-config/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  spring_jwt_data:
